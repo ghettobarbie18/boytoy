@@ -200,6 +200,22 @@
     text-align: justify;
 }
 
+.mal-speech {
+    font-family: "Merienda", cursive;
+    font-optical-sizing: auto;
+    font-weight: 400;
+    color: #f0c45b;
+    font-style: normal;
+}
+
+.vit-speech {
+    font-family: "Amita", serif;
+    font-weight: 700;
+    font-style: normal;
+    color: #62cbd5;
+    font-size: 15px;
+}
+
 /* HIDDEN SCROLLBAR */
 
 .predator-textbox::-webkit-scrollbar {
