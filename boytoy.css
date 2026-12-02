@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap');
 
 /* MAIN TEMPLATE */
@@ -100,12 +101,14 @@
 /* HOVER EFFECT */
 
 .predator-template:hover .predator-overlay,
-.predator-template:focus-within .predator-overlay {
+.predator-template:focus-within .predator-overlay,
+.predator-toggle:checked ~ .predator-overlay {
     opacity: 1;
     visibility: visible;
 }
 
-.predator-template:hover .predator-image {
+.predator-template:hover .predator-image,
+.predator-toggle:checked ~ .predator-image {
     filter: brightness(.55) saturate(.8);
     transform: scale(1.04);
 }
@@ -136,7 +139,8 @@
 }
 
 .predator-template:hover .predator-textbox,
-.predator-template:focus-within .predator-textbox {
+.predator-template:focus-within .predator-textbox,
+.predator-toggle:checked ~ .predator-overlay .predator-textbox {
     transform: translateY(0);
 }
 
