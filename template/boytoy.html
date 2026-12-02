@@ -39,6 +39,47 @@
     transition: all 1s ease;
 }
 
+/* TOP TITLE */
+
+.predator-heading {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 3;
+    padding: 18px 20px;
+    box-sizing: border-box;
+    text-align: center;
+
+    background: linear-gradient(
+        180deg,
+        rgba(5,5,12,.85),
+        rgba(5,5,12,.4),
+        transparent
+    );
+}
+
+.predator-heading-title {
+    font-family: 'Cinzel Decorative', serif;
+    font-size: 25px;
+    font-weight: 700;
+    letter-spacing: 7px;
+
+    background: linear-gradient(
+        90deg,
+        #a77aff,
+        #f0c45b,
+        #d9d7f5,
+        #62cbd5
+    );
+
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+
+    text-shadow: 0 0 15px rgba(140,100,220,.25);
+}
+
 /* HOVER OVERLAY */
 
 .predator-overlay {
@@ -61,6 +102,7 @@
 
     opacity: 0;
     visibility: hidden;
+
     transition:
         opacity .8s ease,
         visibility .8s ease;
@@ -69,12 +111,14 @@
 /* HOVER EFFECT */
 
 .predator-template:hover .predator-overlay,
-.predator-template:focus-within .predator-overlay {
+.predator-template:focus-within .predator-overlay,
+.predator-toggle:checked ~ .predator-overlay {
     opacity: 1;
     visibility: visible;
 }
 
-.predator-template:hover .predator-image {
+.predator-template:hover .predator-image,
+.predator-toggle:checked ~ .predator-image {
     filter: brightness(.55) saturate(.8);
     transform: scale(1.04);
 }
@@ -105,11 +149,12 @@
 }
 
 .predator-template:hover .predator-textbox,
-.predator-template:focus-within .predator-textbox {
+.predator-template:focus-within .predator-textbox,
+.predator-toggle:checked ~ .predator-overlay .predator-textbox {
     transform: translateY(0);
 }
 
-/* TITLE */
+/* TEXTBOX TITLE */
 
 .predator-title {
     font-family: 'Cinzel Decorative', serif;
@@ -198,6 +243,16 @@
 /* MOBILE */
 
 @media (max-width: 600px) {
+
+    .predator-heading {
+        padding: 10px;
+    }
+
+    .predator-heading-title {
+        font-size: 18px;
+        letter-spacing: 3px;
+    }
+
     .predator-overlay {
         padding: 12px;
     }
@@ -231,7 +286,8 @@
 <body>
 
 <div class="predator-template" tabindex="0">
-
+<input type="checkbox" class="predator-toggle" id="predator-toggle">
+<label for="predator-toggle" class="predator-trigger"></label>
     <img
         class="predator-image"
         src="https://i.imgur.com/wvu5e5E.png"
